@@ -23,6 +23,17 @@ app.post("/users", (req, res) => {
   res.send(newUser);
 });
 
+app.post("/users", (req, res) => {
+  const newUser = {
+    id: users.length + 1,
+    name: req.body.name,
+    age: req.body.age
+  };
+
+  users.push(newUser);
+  res.send(newUser);
+});
+
 
 // ================= READ =================
 // GET /users
